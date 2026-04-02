@@ -1,0 +1,38 @@
+{
+  "entities": {
+    "UserPreference": {
+      "title": "User Preference",
+      "description": "Stores user opt-in preferences for the daily digest.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user's unique ID." },
+        "email": { "type": "string", "description": "The user's email address." },
+        "optInEmail": { "type": "boolean", "description": "Whether the user opted in for email digests." },
+        "optInInApp": { "type": "boolean", "description": "Whether the user opted in for in-app digests." },
+        "lastViewedDigestDate": { "type": "string", "format": "date", "description": "The date of the last viewed digest." }
+      },
+      "required": ["userId", "email"]
+    },
+    "Digest": {
+      "title": "Daily Digest",
+      "description": "Stores the daily curated digest content for a user.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "The user's unique ID." },
+        "date": { "type": "string", "format": "date", "description": "The date of the digest." },
+        "content": { "type": "string", "description": "The curated digest content." }
+      },
+      "required": ["userId", "date", "content"]
+    }
+  },
+  "firestore": {
+    "/userPreferences/{userId}": {
+      "schema": { "$ref": "UserPreference" },
+      "description": "User preferences collection."
+    },
+    "/digests/{digestId}": {
+      "schema": { "$ref": "Digest" },
+      "description": "Daily digests collection."
+    }
+  }
+}

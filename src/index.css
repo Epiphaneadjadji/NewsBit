@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&family=Source+Sans+3:ital,wght@0,200..900;1,200..900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Source Sans 3", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  
+  --color-ocean-bg: #0A192F;
+  --color-ocean-card: #112240;
+  --color-ocean-text: #E6F1FF;
+  --color-ocean-muted: #8892B0;
+}
+
+body {
+  background-color: var(--color-ocean-bg);
+  color: var(--color-ocean-text);
+  font-family: var(--font-sans);
+}

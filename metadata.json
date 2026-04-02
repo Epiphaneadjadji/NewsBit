@@ -1,0 +1,7 @@
+{
+  "name": "NewsBit",
+  "description": "An AI-powered, location-based news aggregator featuring bite-sized news bits, multi-location support, and a dark editorial aesthetic.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

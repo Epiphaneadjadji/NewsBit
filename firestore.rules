@@ -1,0 +1,36 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // ===============================================================
+    // Helper Functions
+    // ===============================================================
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+    function isValidUserPreference(data) {
+      return data.keys().hasAll(['userId', 'email']) &&
+             data.userId is string && data.userId.size() < 100 &&
+             data.email is string && data.email.size() < 255 &&
+             (!('optInEmail' in data) || data.optInEmail is bool) &&
+             (!('optInInApp' in data) || data.optInInApp is bool) &&
+             (!('lastViewedDigestDate' in data) || (data.lastViewedDigestDate is string && data.lastViewedDigestDate.size() < 20));
+    }
+
+    // ===============================================================
+    // Rules
+    // ===============================================================
+    match /userPreferences/{userId} {
+      allow read: if isOwner(userId);
+      allow create: if isOwner(userId) && isValidUserPreference(request.resource.data);
+      allow update: if isOwner(userId) && isValidUserPreference(request.resource.data) &&
+                       request.resource.data.userId == resource.data.userId;
+    }
+    match /digests/{digestId} {
+      allow read: if isAuthenticated() && request.auth.uid == resource.data.userId;
+      allow write: if false; // Digests are generated server-side
+    }
+  }
+}
